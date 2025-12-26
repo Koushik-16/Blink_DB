@@ -1,0 +1,94 @@
+\hypertarget{server_8h}{}\doxysection{server.\+h File Reference}
+\label{server_8h}\index{server.h@{server.h}}
+
+
+Declares the function to start the TCP server.  
+
+
+{\ttfamily \#include \char`\"{}storage\+\_\+engine.\+h\char`\"{}}\newline
+Include dependency graph for server.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{server_8h_ae7524e6f27215d9a965af6a1e7033bd6}{start\+TCPServer}} (\mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} \&db)
+\begin{DoxyCompactList}\small\item\em Starts a TCP server to handle client requests. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declares the function to start the TCP server. 
+
+This header file contains the declaration of the {\ttfamily start\+TCPServer} function, which initializes and runs the TCP server to handle client requests. 
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{server_8h_ae7524e6f27215d9a965af6a1e7033bd6}\label{server_8h_ae7524e6f27215d9a965af6a1e7033bd6}} 
+\index{server.h@{server.h}!startTCPServer@{startTCPServer}}
+\index{startTCPServer@{startTCPServer}!server.h@{server.h}}
+\doxysubsubsection{\texorpdfstring{startTCPServer()}{startTCPServer()}}
+{\footnotesize\ttfamily void start\+TCPServer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} \&}]{db }\end{DoxyParamCaption})}
+
+
+
+Starts a TCP server to handle client requests. 
+
+This function initializes a TCP server, listens for incoming connections, and processes client requests using the provided {\ttfamily \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}} instance.
+
+
+\begin{DoxyParams}{Parameters}
+{\em db} & Reference to the {\ttfamily \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}} object used to handle client requests.\\
+\hline
+\end{DoxyParams}
+Starts a TCP server to handle client requests.
+
+This function initializes a TCP server socket, binds it to a port, and listens for incoming connections. It uses the epoll mechanism to handle multiple client connections efficiently. Each client request is processed using the {\ttfamily handle\+Request} function, and the response is sent back.
+
+
+\begin{DoxyParams}{Parameters}
+{\em db} & Reference to the \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} object used to handle client requests. \\
+\hline
+\end{DoxyParams}
+Create a socket for the server.
+
+The socket is created using the {\ttfamily socket} system call with the {\ttfamily AF\+\_\+\+INET} address family and {\ttfamily SOCK\+\_\+\+STREAM} type for TCP communication.
+
+Configure the server address structure.
+
+The server address is set to listen on all available interfaces ({\ttfamily INADDR\+\_\+\+ANY}) and the port defined by {\ttfamily SERVER\+\_\+\+PORT}.
+
+Bind the socket to the specified port.
+
+The {\ttfamily bind} system call associates the socket with the server address and port. If binding fails, the server exits with an error message.
+
+Start listening for incoming connections.
+
+The {\ttfamily listen} system call puts the server socket into a passive mode where it waits for incoming connection requests.
+
+Create an epoll instance for managing multiple connections.
+
+The {\ttfamily epoll\+\_\+create1} system call creates an epoll instance, which is used to monitor multiple file descriptors for events.
+
+Add the server socket to the epoll instance.
+
+The server socket is added to the epoll instance to monitor it for incoming connections.
+
+Main server loop to handle incoming connections and client requests.
+
+The server uses {\ttfamily epoll\+\_\+wait} to wait for events on the monitored file descriptors. It handles new client connections and processes client requests in this loop.
+
+Accept a new client connection.
+
+The {\ttfamily accept} system call is used to accept a new connection from a client. The new client socket is added to the epoll instance for monitoring.
+
+Handle a client request.
+
+The server reads data from the client socket, processes the request using the {\ttfamily handle\+Request} function, and sends the response back to the client.
+
+Close the client connection if no data is received.
+
+If the client disconnects or an error occurs, the client socket is removed from the epoll instance and closed.
+
+Process the client request and send a response.
+
+The {\ttfamily handle\+Request} function processes the request and generates a response, which is then sent back to the client.

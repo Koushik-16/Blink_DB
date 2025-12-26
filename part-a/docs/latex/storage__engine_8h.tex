@@ -1,0 +1,39 @@
+\hypertarget{storage__engine_8h}{}\doxysection{storage\+\_\+engine.\+h File Reference}
+\label{storage__engine_8h}\index{storage\_engine.h@{storage\_engine.h}}
+
+
+Header file for the \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} class.  
+
+
+{\ttfamily \#include \char`\"{}skip\+\_\+list.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}bloom\+\_\+filter.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$list$>$}\newline
+{\ttfamily \#include $<$unordered\+\_\+map$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$fcntl.\+h$>$}\newline
+{\ttfamily \#include $<$sys/mman.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+Include dependency graph for storage\+\_\+engine.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}
+\begin{DoxyCompactList}\small\item\em Implements a key-\/value storage engine with caching and persistence. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{storage__engine_8h_aa284ae96969e8487b1d1f03b6215a98c}\label{storage__engine_8h_aa284ae96969e8487b1d1f03b6215a98c}} 
+\#define \mbox{\hyperlink{storage__engine_8h_aa284ae96969e8487b1d1f03b6215a98c}{MMAP\+\_\+\+FILE}}~\char`\"{}storage.\+mmap\char`\"{}
+\begin{DoxyCompactList}\small\item\em File used for memory-\/mapped storage. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{storage__engine_8h_a1e086fd4bfcf1930e8ffbcdd53f62a6a}\label{storage__engine_8h_a1e086fd4bfcf1930e8ffbcdd53f62a6a}} 
+\#define \mbox{\hyperlink{storage__engine_8h_a1e086fd4bfcf1930e8ffbcdd53f62a6a}{MMAP\+\_\+\+SIZE}}~1048576
+\begin{DoxyCompactList}\small\item\em Size of the memory-\/mapped file (1MB). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Header file for the \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} class. 
+
+This class implements a key-\/value storage engine using a Skip List for fast in-\/memory access, a Bloom Filter for quick existence checks, and memory-\/mapped files for persistence. 

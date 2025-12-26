@@ -1,0 +1,37 @@
+SET: -nanSET: 171580.00SET: 172192.00====== SET ======
+  100000 requests completed in 0.57 seconds
+  10 parallel clients
+  3 bytes payload
+  keep alive: 1
+  multi-thread: no
+
+98.88% <= 0.1 milliseconds
+99.84% <= 0.2 milliseconds
+99.91% <= 0.3 milliseconds
+99.93% <= 0.4 milliseconds
+99.94% <= 0.5 milliseconds
+99.96% <= 0.6 milliseconds
+99.97% <= 0.7 milliseconds
+99.98% <= 0.8 milliseconds
+99.99% <= 0.9 milliseconds
+99.99% <= 1.0 milliseconds
+100.00% <= 1.0 milliseconds
+174520.06 requests per second
+
+GET: 174608.19GET: 182985.75====== GET ======
+  100000 requests completed in 0.54 seconds
+  10 parallel clients
+  3 bytes payload
+  keep alive: 1
+  multi-thread: no
+
+99.30% <= 0.1 milliseconds
+99.80% <= 0.2 milliseconds
+99.91% <= 0.3 milliseconds
+99.92% <= 0.4 milliseconds
+99.95% <= 0.5 milliseconds
+99.99% <= 0.6 milliseconds
+100.00% <= 0.7 milliseconds
+183823.52 requests per second
+
+

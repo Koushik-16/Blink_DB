@@ -1,0 +1,56 @@
+SET: -nanSET: 227669.33SET: 211111.78SET: 203432.77SET: 200229.77SET: 203515.58SET: 201489.67SET: 199868.06SET: 202800.61SET: 205040.44SET: 208541.39SET: 208210.11SET: 210466.19SET: 210152.27SET: 209708.38SET: 211936.28SET: 212505.88SET: 213045.64SET: 214411.47====== SET ======
+  1000000 requests completed in 4.64 seconds
+  100 parallel clients
+  3 bytes payload
+  keep alive: 1
+  multi-thread: no
+
+0.00% <= 0.1 milliseconds
+20.62% <= 0.2 milliseconds
+96.70% <= 0.3 milliseconds
+99.07% <= 0.4 milliseconds
+99.41% <= 0.5 milliseconds
+99.58% <= 0.6 milliseconds
+99.66% <= 0.7 milliseconds
+99.73% <= 0.8 milliseconds
+99.84% <= 0.9 milliseconds
+99.89% <= 1.0 milliseconds
+99.92% <= 1.1 milliseconds
+99.94% <= 1.2 milliseconds
+99.96% <= 1.3 milliseconds
+99.97% <= 1.4 milliseconds
+99.98% <= 1.6 milliseconds
+99.98% <= 1.7 milliseconds
+100.00% <= 1.8 milliseconds
+100.00% <= 1.8 milliseconds
+215610.17 requests per second
+
+GET: 224600.00GET: 222517.66GET: 232827.72GET: 228000.00GET: 221574.12GET: 216392.83GET: 214940.86GET: 216013.67GET: 213946.12GET: 217722.83GET: 215661.06GET: 214023.58GET: 213078.19GET: 214879.56GET: 213980.31GET: 212808.25GET: 212213.48GET: 213624.20GET: 213110.77====== GET ======
+  1000000 requests completed in 4.70 seconds
+  100 parallel clients
+  3 bytes payload
+  keep alive: 1
+  multi-thread: no
+
+0.00% <= 0.1 milliseconds
+18.04% <= 0.2 milliseconds
+96.93% <= 0.3 milliseconds
+99.08% <= 0.4 milliseconds
+99.41% <= 0.5 milliseconds
+99.67% <= 0.6 milliseconds
+99.73% <= 0.7 milliseconds
+99.79% <= 0.8 milliseconds
+99.83% <= 0.9 milliseconds
+99.88% <= 1.0 milliseconds
+99.91% <= 1.1 milliseconds
+99.93% <= 1.2 milliseconds
+99.94% <= 1.3 milliseconds
+99.95% <= 1.4 milliseconds
+99.97% <= 1.5 milliseconds
+99.99% <= 1.8 milliseconds
+99.99% <= 1.9 milliseconds
+99.99% <= 2 milliseconds
+100.00% <= 2 milliseconds
+212901.84 requests per second
+
+

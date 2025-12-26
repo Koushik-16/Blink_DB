@@ -1,0 +1,62 @@
+\hypertarget{main_8cpp}{}\doxysection{main.\+cpp File Reference}
+\label{main_8cpp}\index{main.cpp@{main.cpp}}
+
+
+Entry point for the key-\/value store application.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$unordered\+\_\+map$>$}\newline
+{\ttfamily \#include $<$list$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include \char`\"{}storage\+\_\+engine.\+h\char`\"{}}\newline
+Include dependency graph for main.\+cpp\+:
+% FIG 0
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{main_8cpp_a6e8219b458d01aa729498d5de9ae03a3}{start\+REPL}} (\mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} \&db)
+\begin{DoxyCompactList}\small\item\em Starts the interactive REPL loop for user interaction. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\begin{DoxyCompactList}\small\item\em Main function that initializes the database and starts the REPL. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Entry point for the key-\/value store application. 
+
+This file defines the main function and the REPL (Read-\/\+Eval-\/\+Print Loop) for interacting with the storage engine. 
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}\label{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}} 
+\index{main.cpp@{main.cpp}!main@{main}}
+\index{main@{main}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Main function that initializes the database and starts the REPL. 
+
+\begin{DoxyReturn}{Returns}
+int Returns 0 on successful execution. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{main_8cpp_a6e8219b458d01aa729498d5de9ae03a3}\label{main_8cpp_a6e8219b458d01aa729498d5de9ae03a3}} 
+\index{main.cpp@{main.cpp}!startREPL@{startREPL}}
+\index{startREPL@{startREPL}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{startREPL()}{startREPL()}}
+{\footnotesize\ttfamily void start\+REPL (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} \&}]{db }\end{DoxyParamCaption})}
+
+
+
+Starts the interactive REPL loop for user interaction. 
+
+This function continuously prompts the user for commands, processes them, and interacts with the \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} accordingly.
+
+
+\begin{DoxyParams}{Parameters}
+{\em db} & Reference to the \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} instance. \\
+\hline
+\end{DoxyParams}

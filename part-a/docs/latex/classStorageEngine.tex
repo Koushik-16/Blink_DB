@@ -1,0 +1,142 @@
+\hypertarget{classStorageEngine}{}\doxysection{Storage\+Engine Class Reference}
+\label{classStorageEngine}\index{StorageEngine@{StorageEngine}}
+
+
+Implements a key-\/value storage engine with caching and persistence.  
+
+
+
+
+{\ttfamily \#include $<$storage\+\_\+engine.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classStorageEngine_a0f1f1fb358fdd55caf9cc77a4e3bdeee}{Storage\+Engine}} ()
+\begin{DoxyCompactList}\small\item\em Constructor to initialize the storage engine. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classStorageEngine_a689e3d600ae1d5540907ce5c44c3666f}{$\sim$\+Storage\+Engine}} ()
+\begin{DoxyCompactList}\small\item\em Destructor to clean up resources. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classStorageEngine_a18626265aa3b27eab1c0357f0520af0a}{set}} (const std\+::string \&key, const std\+::string \&value)
+\begin{DoxyCompactList}\small\item\em Inserts or updates a key-\/value pair. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classStorageEngine_a42c6801668607bafb10f227899cad61b}{get}} (const std\+::string \&key)
+\begin{DoxyCompactList}\small\item\em Retrieves a value given a key. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classStorageEngine_a291a268c98c3ae782c0fa411ba92d94a}{del}} (const std\+::string \&key)
+\begin{DoxyCompactList}\small\item\em Deletes a key-\/value pair. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classStorageEngine_ad8f719068f6974374836f31e01ac0799}{save\+\_\+to\+\_\+file}} ()
+\begin{DoxyCompactList}\small\item\em Saves in-\/memory data to a file. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classStorageEngine_a767bb7efaa7cdef901b384c732e46198}{load\+\_\+from\+\_\+file}} ()
+\begin{DoxyCompactList}\small\item\em Loads data from a file into memory. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implements a key-\/value storage engine with caching and persistence. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classStorageEngine_a0f1f1fb358fdd55caf9cc77a4e3bdeee}\label{classStorageEngine_a0f1f1fb358fdd55caf9cc77a4e3bdeee}} 
+\index{StorageEngine@{StorageEngine}!StorageEngine@{StorageEngine}}
+\index{StorageEngine@{StorageEngine}!StorageEngine@{StorageEngine}}
+\doxysubsubsection{\texorpdfstring{StorageEngine()}{StorageEngine()}}
+{\footnotesize\ttfamily Storage\+Engine\+::\+Storage\+Engine (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Constructor to initialize the storage engine. 
+
+Constructs a \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} object, initializes cache size, memory mapping, and loads data. \mbox{\Hypertarget{classStorageEngine_a689e3d600ae1d5540907ce5c44c3666f}\label{classStorageEngine_a689e3d600ae1d5540907ce5c44c3666f}} 
+\index{StorageEngine@{StorageEngine}!````~StorageEngine@{$\sim$StorageEngine}}
+\index{````~StorageEngine@{$\sim$StorageEngine}!StorageEngine@{StorageEngine}}
+\doxysubsubsection{\texorpdfstring{$\sim$StorageEngine()}{~StorageEngine()}}
+{\footnotesize\ttfamily Storage\+Engine\+::$\sim$\+Storage\+Engine (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Destructor to clean up resources. 
+
+Destroys the \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} object, unmapping memory and closing file descriptors. 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classStorageEngine_a291a268c98c3ae782c0fa411ba92d94a}\label{classStorageEngine_a291a268c98c3ae782c0fa411ba92d94a}} 
+\index{StorageEngine@{StorageEngine}!del@{del}}
+\index{del@{del}!StorageEngine@{StorageEngine}}
+\doxysubsubsection{\texorpdfstring{del()}{del()}}
+{\footnotesize\ttfamily bool Storage\+Engine\+::del (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key }\end{DoxyParamCaption})}
+
+
+
+Deletes a key-\/value pair. 
+
+Deletes a key-\/value pair from the storage.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to delete. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if deletion was successful, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classStorageEngine_a42c6801668607bafb10f227899cad61b}\label{classStorageEngine_a42c6801668607bafb10f227899cad61b}} 
+\index{StorageEngine@{StorageEngine}!get@{get}}
+\index{get@{get}!StorageEngine@{StorageEngine}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}}
+{\footnotesize\ttfamily std\+::string Storage\+Engine\+::get (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key }\end{DoxyParamCaption})}
+
+
+
+Retrieves a value given a key. 
+
+Retrieves a value associated with a key.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to retrieve. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The associated value, or \char`\"{}\+NULL\char`\"{} if not found. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classStorageEngine_a767bb7efaa7cdef901b384c732e46198}\label{classStorageEngine_a767bb7efaa7cdef901b384c732e46198}} 
+\index{StorageEngine@{StorageEngine}!load\_from\_file@{load\_from\_file}}
+\index{load\_from\_file@{load\_from\_file}!StorageEngine@{StorageEngine}}
+\doxysubsubsection{\texorpdfstring{load\_from\_file()}{load\_from\_file()}}
+{\footnotesize\ttfamily void Storage\+Engine\+::load\+\_\+from\+\_\+file (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Loads data from a file into memory. 
+
+Loads storage data from a file. \mbox{\Hypertarget{classStorageEngine_ad8f719068f6974374836f31e01ac0799}\label{classStorageEngine_ad8f719068f6974374836f31e01ac0799}} 
+\index{StorageEngine@{StorageEngine}!save\_to\_file@{save\_to\_file}}
+\index{save\_to\_file@{save\_to\_file}!StorageEngine@{StorageEngine}}
+\doxysubsubsection{\texorpdfstring{save\_to\_file()}{save\_to\_file()}}
+{\footnotesize\ttfamily void Storage\+Engine\+::save\+\_\+to\+\_\+file (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Saves in-\/memory data to a file. 
+
+Saves the storage data to a file. \mbox{\Hypertarget{classStorageEngine_a18626265aa3b27eab1c0357f0520af0a}\label{classStorageEngine_a18626265aa3b27eab1c0357f0520af0a}} 
+\index{StorageEngine@{StorageEngine}!set@{set}}
+\index{set@{set}!StorageEngine@{StorageEngine}}
+\doxysubsubsection{\texorpdfstring{set()}{set()}}
+{\footnotesize\ttfamily void Storage\+Engine\+::set (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key,  }\item[{const std\+::string \&}]{value }\end{DoxyParamCaption})}
+
+
+
+Inserts or updates a key-\/value pair. 
+
+Inserts a key-\/value pair into the storage engine.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to insert. \\
+\hline
+{\em value} & The value to insert. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{storage__engine_8h}{storage\+\_\+engine.\+h}}\item 
+\mbox{\hyperlink{storage__engine_8cpp}{storage\+\_\+engine.\+cpp}}\end{DoxyCompactItemize}

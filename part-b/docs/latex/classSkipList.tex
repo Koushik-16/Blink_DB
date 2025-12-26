@@ -1,0 +1,125 @@
+\hypertarget{classSkipList}{}\doxysection{Skip\+List Class Reference}
+\label{classSkipList}\index{SkipList@{SkipList}}
+
+
+A data structure that allows fast search, insertion, and deletion.  
+
+
+
+
+{\ttfamily \#include $<$skip\+\_\+list.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSkipList_a7f45248c889b2f900f72c1f82ec96145}{Skip\+List}} ()
+\begin{DoxyCompactList}\small\item\em Constructor for the \mbox{\hyperlink{classSkipList}{Skip\+List}} class. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSkipList_ab0dc2916b9835980c9d77faae09e2aae}{insert}} (const std\+::string \&key, const std\+::string \&value)
+\begin{DoxyCompactList}\small\item\em Inserts a key-\/value pair into the skip list. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classSkipList_a3ea89c0af9d4b5242c233400986c8a99}{search}} (const std\+::string \&key)
+\begin{DoxyCompactList}\small\item\em Searches for a key in the skip list. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSkipList_a614f8eddcf670ddcf17b4a804bd0c02a}{erase}} (const std\+::string \&key)
+\begin{DoxyCompactList}\small\item\em Deletes a key-\/value pair from the skip list. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::pair$<$ std\+::string, std\+::string $>$ $>$ \mbox{\hyperlink{classSkipList_a67b6c05d2fff0748c10aab0eabe0fcd6}{get\+\_\+all\+\_\+entries}} ()
+\begin{DoxyCompactList}\small\item\em Retrieves all key-\/value pairs in the skip list. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A data structure that allows fast search, insertion, and deletion. 
+
+The skip list is a probabilistic data structure that maintains a sorted list of elements and supports efficient operations by using multiple levels of linked lists. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classSkipList_a7f45248c889b2f900f72c1f82ec96145}\label{classSkipList_a7f45248c889b2f900f72c1f82ec96145}} 
+\index{SkipList@{SkipList}!SkipList@{SkipList}}
+\index{SkipList@{SkipList}!SkipList@{SkipList}}
+\doxysubsubsection{\texorpdfstring{SkipList()}{SkipList()}}
+{\footnotesize\ttfamily Skip\+List\+::\+Skip\+List (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Constructor for the \mbox{\hyperlink{classSkipList}{Skip\+List}} class. 
+
+Initializes an empty skip list with a head node and sets the initial level to 0. 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classSkipList_a614f8eddcf670ddcf17b4a804bd0c02a}\label{classSkipList_a614f8eddcf670ddcf17b4a804bd0c02a}} 
+\index{SkipList@{SkipList}!erase@{erase}}
+\index{erase@{erase}!SkipList@{SkipList}}
+\doxysubsubsection{\texorpdfstring{erase()}{erase()}}
+{\footnotesize\ttfamily bool Skip\+List\+::erase (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key }\end{DoxyParamCaption})}
+
+
+
+Deletes a key-\/value pair from the skip list. 
+
+Removes the node with the given key from the skip list, if it exists.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to delete. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the key was deleted, false if the key was not found. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSkipList_a67b6c05d2fff0748c10aab0eabe0fcd6}\label{classSkipList_a67b6c05d2fff0748c10aab0eabe0fcd6}} 
+\index{SkipList@{SkipList}!get\_all\_entries@{get\_all\_entries}}
+\index{get\_all\_entries@{get\_all\_entries}!SkipList@{SkipList}}
+\doxysubsubsection{\texorpdfstring{get\_all\_entries()}{get\_all\_entries()}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::pair$<$ std\+::string, std\+::string $>$ $>$ Skip\+List\+::get\+\_\+all\+\_\+entries (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Retrieves all key-\/value pairs in the skip list. 
+
+Traverses the skip list and collects all key-\/value pairs in a vector.
+
+\begin{DoxyReturn}{Returns}
+A vector of key-\/value pairs stored in the skip list. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSkipList_ab0dc2916b9835980c9d77faae09e2aae}\label{classSkipList_ab0dc2916b9835980c9d77faae09e2aae}} 
+\index{SkipList@{SkipList}!insert@{insert}}
+\index{insert@{insert}!SkipList@{SkipList}}
+\doxysubsubsection{\texorpdfstring{insert()}{insert()}}
+{\footnotesize\ttfamily void Skip\+List\+::insert (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key,  }\item[{const std\+::string \&}]{value }\end{DoxyParamCaption})}
+
+
+
+Inserts a key-\/value pair into the skip list. 
+
+If the key already exists, its value is updated. Otherwise, a new node is created and inserted at the appropriate position in the skip list.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to insert. \\
+\hline
+{\em value} & The value associated with the key. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classSkipList_a3ea89c0af9d4b5242c233400986c8a99}\label{classSkipList_a3ea89c0af9d4b5242c233400986c8a99}} 
+\index{SkipList@{SkipList}!search@{search}}
+\index{search@{search}!SkipList@{SkipList}}
+\doxysubsubsection{\texorpdfstring{search()}{search()}}
+{\footnotesize\ttfamily std\+::string Skip\+List\+::search (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key }\end{DoxyParamCaption})}
+
+
+
+Searches for a key in the skip list. 
+
+Traverses the skip list to find the node with the given key.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The value associated with the key, or \char`\"{}\+NULL\char`\"{} if the key is not found. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+skip\+\_\+list.\+h\item 
+skip\+\_\+list.\+cpp\end{DoxyCompactItemize}

@@ -1,0 +1,150 @@
+\hypertarget{classStorageEngine}{}\doxysection{Storage\+Engine Class Reference}
+\label{classStorageEngine}\index{StorageEngine@{StorageEngine}}
+
+
+A storage engine that combines an in-\/memory skip list, a bloom filter, and an LRU cache with memory-\/mapped file storage for efficient key-\/value storage.  
+
+
+
+
+{\ttfamily \#include $<$storage\+\_\+engine.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classStorageEngine_a0f1f1fb358fdd55caf9cc77a4e3bdeee}{Storage\+Engine}} ()
+\begin{DoxyCompactList}\small\item\em Constructor for the \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} class. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classStorageEngine_a689e3d600ae1d5540907ce5c44c3666f}{$\sim$\+Storage\+Engine}} ()
+\begin{DoxyCompactList}\small\item\em Destructor for the \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} class. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classStorageEngine_a18626265aa3b27eab1c0357f0520af0a}{set}} (const std\+::string \&key, const std\+::string \&value)
+\begin{DoxyCompactList}\small\item\em Sets a key-\/value pair in the storage engine. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classStorageEngine_a42c6801668607bafb10f227899cad61b}{get}} (const std\+::string \&key)
+\begin{DoxyCompactList}\small\item\em Retrieves the value associated with a key. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classStorageEngine_a291a268c98c3ae782c0fa411ba92d94a}{del}} (const std\+::string \&key)
+\begin{DoxyCompactList}\small\item\em Deletes a key-\/value pair from the storage engine. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classStorageEngine_ad8f719068f6974374836f31e01ac0799}{save\+\_\+to\+\_\+file}} ()
+\begin{DoxyCompactList}\small\item\em Saves the current state of the storage engine to a file. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classStorageEngine_a767bb7efaa7cdef901b384c732e46198}{load\+\_\+from\+\_\+file}} ()
+\begin{DoxyCompactList}\small\item\em Loads the state of the storage engine from a file. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A storage engine that combines an in-\/memory skip list, a bloom filter, and an LRU cache with memory-\/mapped file storage for efficient key-\/value storage. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classStorageEngine_a0f1f1fb358fdd55caf9cc77a4e3bdeee}\label{classStorageEngine_a0f1f1fb358fdd55caf9cc77a4e3bdeee}} 
+\index{StorageEngine@{StorageEngine}!StorageEngine@{StorageEngine}}
+\index{StorageEngine@{StorageEngine}!StorageEngine@{StorageEngine}}
+\doxysubsubsection{\texorpdfstring{StorageEngine()}{StorageEngine()}}
+{\footnotesize\ttfamily Storage\+Engine\+::\+Storage\+Engine (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Constructor for the \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} class. 
+
+Constructor for the \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} class. Initializes the cache size, memory-\/mapped file, and loads data from a file. \mbox{\Hypertarget{classStorageEngine_a689e3d600ae1d5540907ce5c44c3666f}\label{classStorageEngine_a689e3d600ae1d5540907ce5c44c3666f}} 
+\index{StorageEngine@{StorageEngine}!````~StorageEngine@{$\sim$StorageEngine}}
+\index{````~StorageEngine@{$\sim$StorageEngine}!StorageEngine@{StorageEngine}}
+\doxysubsubsection{\texorpdfstring{$\sim$StorageEngine()}{~StorageEngine()}}
+{\footnotesize\ttfamily Storage\+Engine\+::$\sim$\+Storage\+Engine (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Destructor for the \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} class. 
+
+Destructor for the \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}} class. Cleans up resources by unmapping the memory-\/mapped file and closing the file descriptor. 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classStorageEngine_a291a268c98c3ae782c0fa411ba92d94a}\label{classStorageEngine_a291a268c98c3ae782c0fa411ba92d94a}} 
+\index{StorageEngine@{StorageEngine}!del@{del}}
+\index{del@{del}!StorageEngine@{StorageEngine}}
+\doxysubsubsection{\texorpdfstring{del()}{del()}}
+{\footnotesize\ttfamily bool Storage\+Engine\+::del (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key }\end{DoxyParamCaption})}
+
+
+
+Deletes a key-\/value pair from the storage engine. 
+
+Deletes a key-\/value pair from the storage engine. Removes the key from the cache and updates the LRU list.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to delete. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the key was deleted, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classStorageEngine_a42c6801668607bafb10f227899cad61b}\label{classStorageEngine_a42c6801668607bafb10f227899cad61b}} 
+\index{StorageEngine@{StorageEngine}!get@{get}}
+\index{get@{get}!StorageEngine@{StorageEngine}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}}
+{\footnotesize\ttfamily std\+::string Storage\+Engine\+::get (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key }\end{DoxyParamCaption})}
+
+
+
+Retrieves the value associated with a key. 
+
+Retrieves a value for a given key from the storage engine. Checks the Bloom filter and cache first, then falls back to the memory-\/mapped file.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to retrieve. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The value associated with the key.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to retrieve. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The value associated with the key, or \char`\"{}\+NULL\char`\"{} if not found. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classStorageEngine_a767bb7efaa7cdef901b384c732e46198}\label{classStorageEngine_a767bb7efaa7cdef901b384c732e46198}} 
+\index{StorageEngine@{StorageEngine}!load\_from\_file@{load\_from\_file}}
+\index{load\_from\_file@{load\_from\_file}!StorageEngine@{StorageEngine}}
+\doxysubsubsection{\texorpdfstring{load\_from\_file()}{load\_from\_file()}}
+{\footnotesize\ttfamily void Storage\+Engine\+::load\+\_\+from\+\_\+file (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Loads the state of the storage engine from a file. 
+
+Loads key-\/value pairs from a file into the cache. Reads the entries from a text file and inserts them into the cache. \mbox{\Hypertarget{classStorageEngine_ad8f719068f6974374836f31e01ac0799}\label{classStorageEngine_ad8f719068f6974374836f31e01ac0799}} 
+\index{StorageEngine@{StorageEngine}!save\_to\_file@{save\_to\_file}}
+\index{save\_to\_file@{save\_to\_file}!StorageEngine@{StorageEngine}}
+\doxysubsubsection{\texorpdfstring{save\_to\_file()}{save\_to\_file()}}
+{\footnotesize\ttfamily void Storage\+Engine\+::save\+\_\+to\+\_\+file (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Saves the current state of the storage engine to a file. 
+
+Saves all key-\/value pairs from the cache to a file. Writes the entries to a text file in a key-\/value format. \mbox{\Hypertarget{classStorageEngine_a18626265aa3b27eab1c0357f0520af0a}\label{classStorageEngine_a18626265aa3b27eab1c0357f0520af0a}} 
+\index{StorageEngine@{StorageEngine}!set@{set}}
+\index{set@{set}!StorageEngine@{StorageEngine}}
+\doxysubsubsection{\texorpdfstring{set()}{set()}}
+{\footnotesize\ttfamily void Storage\+Engine\+::set (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key,  }\item[{const std\+::string \&}]{value }\end{DoxyParamCaption})}
+
+
+
+Sets a key-\/value pair in the storage engine. 
+
+Sets a key-\/value pair in the storage engine. Evicts entries if needed, inserts the key-\/value pair into the cache, and updates the Bloom filter.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to set. \\
+\hline
+{\em value} & The value to set. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+storage\+\_\+engine.\+h\item 
+storage\+\_\+engine.\+cpp\end{DoxyCompactItemize}

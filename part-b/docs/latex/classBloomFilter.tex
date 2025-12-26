@@ -1,0 +1,84 @@
+\hypertarget{classBloomFilter}{}\doxysection{Bloom\+Filter Class Reference}
+\label{classBloomFilter}\index{BloomFilter@{BloomFilter}}
+
+
+A probabilistic data structure for testing set membership.  
+
+
+
+
+{\ttfamily \#include $<$bloom\+\_\+filter.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classBloomFilter_a64e9f133cd9bb65d55a5e31f701bbca0}{Bloom\+Filter}} ()
+\begin{DoxyCompactList}\small\item\em Constructor for the \mbox{\hyperlink{classBloomFilter}{Bloom\+Filter}} class. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classBloomFilter_a9d4f3ab39f0f15693c773c5bee16ebe5}{insert}} (const std\+::string \&key)
+\begin{DoxyCompactList}\small\item\em Inserts a key into the Bloom filter. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classBloomFilter_ae2d5a47a249cb0e84c57e85dbf68054f}{possibly\+Contains}} (const std\+::string \&key)
+\begin{DoxyCompactList}\small\item\em Checks if a key is possibly in the Bloom filter. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A probabilistic data structure for testing set membership. 
+
+The Bloom filter is a space-\/efficient data structure that supports insertions and membership checks. It uses multiple hash functions to map keys to bits in a fixed-\/size bit array. False positives are possible, but false negatives are not. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classBloomFilter_a64e9f133cd9bb65d55a5e31f701bbca0}\label{classBloomFilter_a64e9f133cd9bb65d55a5e31f701bbca0}} 
+\index{BloomFilter@{BloomFilter}!BloomFilter@{BloomFilter}}
+\index{BloomFilter@{BloomFilter}!BloomFilter@{BloomFilter}}
+\doxysubsubsection{\texorpdfstring{BloomFilter()}{BloomFilter()}}
+{\footnotesize\ttfamily Bloom\+Filter\+::\+Bloom\+Filter (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Constructor for the \mbox{\hyperlink{classBloomFilter}{Bloom\+Filter}} class. 
+
+Initializes the Bloom filter by resizing the hash functions vector to the predefined number of hash functions. 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classBloomFilter_a9d4f3ab39f0f15693c773c5bee16ebe5}\label{classBloomFilter_a9d4f3ab39f0f15693c773c5bee16ebe5}} 
+\index{BloomFilter@{BloomFilter}!insert@{insert}}
+\index{insert@{insert}!BloomFilter@{BloomFilter}}
+\doxysubsubsection{\texorpdfstring{insert()}{insert()}}
+{\footnotesize\ttfamily void Bloom\+Filter\+::insert (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key }\end{DoxyParamCaption})}
+
+
+
+Inserts a key into the Bloom filter. 
+
+This function hashes the given key using multiple hash functions and sets the corresponding bits in the bit array to indicate the presence of the key.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to insert into the Bloom filter. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classBloomFilter_ae2d5a47a249cb0e84c57e85dbf68054f}\label{classBloomFilter_ae2d5a47a249cb0e84c57e85dbf68054f}} 
+\index{BloomFilter@{BloomFilter}!possiblyContains@{possiblyContains}}
+\index{possiblyContains@{possiblyContains}!BloomFilter@{BloomFilter}}
+\doxysubsubsection{\texorpdfstring{possiblyContains()}{possiblyContains()}}
+{\footnotesize\ttfamily bool Bloom\+Filter\+::possibly\+Contains (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key }\end{DoxyParamCaption})}
+
+
+
+Checks if a key is possibly in the Bloom filter. 
+
+This function hashes the given key using multiple hash functions and checks the corresponding bits in the bit array. If all bits are set, the key is possibly in the filter; otherwise, it is definitely not in the filter.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to check for presence in the Bloom filter. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the key is possibly in the filter, false if it is definitely not. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+bloom\+\_\+filter.\+h\item 
+bloom\+\_\+filter.\+cpp\end{DoxyCompactItemize}

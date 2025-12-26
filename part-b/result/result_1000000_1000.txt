@@ -1,0 +1,33 @@
+SET: 0.00SET: 180086.28SET: 177333.33SET: 174575.75SET: 177014.83SET: 174717.12SET: 171479.84SET: 168957.53SET: 167242.44SET: 166780.88SET: 167917.03SET: 169709.86SET: 169558.39SET: 168584.42SET: 167484.27SET: 166656.61SET: 165893.84SET: 165148.97SET: 165262.36SET: 164795.98SET: 165697.56SET: 166828.58SET: 167472.22SET: 167105.27====== SET ======
+  1000000 requests completed in 5.97 seconds
+  1000 parallel clients
+  3 bytes payload
+  keep alive: 1
+  multi-thread: no
+
+0.00% <= 1.6 milliseconds
+0.01% <= 1.7 milliseconds
+0.03% <= 1.8 milliseconds
+0.14% <= 1.9 milliseconds
+0.30% <= 2 milliseconds
+47.93% <= 3 milliseconds
+98.69% <= 4 milliseconds
+99.97% <= 5 milliseconds
+100.00% <= 5 milliseconds
+167560.33 requests per second
+
+GET: 0.00GET: 202121.58GET: 190057.31GET: 183210.33GET: 180818.28GET: 183205.08GET: 182408.33GET: 183189.00GET: 184391.45GET: 183213.23GET: 181129.92GET: 179365.61GET: 178106.00GET: 176824.53GET: 176065.86GET: 176979.59GET: 177781.61GET: 178677.42GET: 179435.30GET: 180232.48GET: 180342.67GET: 180114.89GET: 179839.58====== GET ======
+  1000000 requests completed in 5.56 seconds
+  1000 parallel clients
+  3 bytes payload
+  keep alive: 1
+  multi-thread: no
+
+0.00% <= 1 milliseconds
+1.47% <= 2 milliseconds
+72.45% <= 3 milliseconds
+99.47% <= 4 milliseconds
+100.00% <= 4 milliseconds
+179888.47 requests per second
+
+

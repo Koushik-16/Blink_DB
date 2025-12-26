@@ -1,0 +1,41 @@
+\hypertarget{main_8cpp}{}\doxysection{main.\+cpp File Reference}
+\label{main_8cpp}\index{main.cpp@{main.cpp}}
+
+
+Entry point for the server application.  
+
+
+{\ttfamily \#include \char`\"{}server.\+h\char`\"{}}\newline
+Include dependency graph for main.\+cpp\+:
+% FIG 0
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\begin{DoxyCompactList}\small\item\em Main function of the server application. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Entry point for the server application. 
+
+This file contains the {\ttfamily main} function, which initializes the storage engine and starts the TCP server to handle client requests. 
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}\label{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}} 
+\index{main.cpp@{main.cpp}!main@{main}}
+\index{main@{main}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Main function of the server application. 
+
+The {\ttfamily main} function initializes the {\ttfamily \mbox{\hyperlink{classStorageEngine}{Storage\+Engine}}} instance and starts the TCP server by calling the {\ttfamily start\+TCPServer} function.
+
+\begin{DoxyReturn}{Returns}
+Returns 0 on successful execution. 
+\end{DoxyReturn}
+$<$ Instance of the storage engine to manage key-\/value data.
+
+$<$ Starts the TCP server to handle client requests.
